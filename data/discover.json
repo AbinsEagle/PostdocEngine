@@ -1,25 +1,26 @@
 {
-  "generated": "2026-11-19T10:22:24.784Z",
+  "generated": "2026-11-23T10:48:05.384Z",
   "sources": [
     {
       "id": "agu-career-center",
       "name": "AGU Career Center",
       "ok": true,
-      "fetched": 27,
+      "fetched": 26,
+      "error": "HTTP 500",
       "kept": 0
     },
     {
       "id": "nature-careers",
       "name": "Nature Careers",
       "ok": true,
-      "fetched": 42,
+      "fetched": 43,
       "kept": 0
     },
     {
       "id": "science-careers",
       "name": "Science Careers",
       "ok": true,
-      "fetched": 20,
+      "fetched": 15,
       "kept": 0
     },
     {
