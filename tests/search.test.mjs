@@ -68,15 +68,17 @@ test("accents and case do not matter", () => {
 });
 
 test("operators filter without needing any search words", () => {
-  const open = ids("is:open");
-  assert.deepEqual([...open].sort(), [
-    "argonne-aeris-s2s", "columbia-lamont-pdrs", "columbia-ldeo-monsoon-lps",
-    "mbzuai-ai-weather", "ntu-ocean-center-s2s", "uc-irvine-s2s",
-  ]);
-  assert.deepEqual([...ids("is:applied")].sort(), ["gothenburg-par-2026-530", "jsps-fellowship", "tu-delft-euradca"]);
-  assert.deepEqual(ids("due:60d"), ["uc-irvine-s2s"]);
-  assert.equal(ids("is:lead").length, 7);
-  assert.equal(ids("is:closed").length, 11);
+  // The expected sets come from the model, not from a hand-kept list, so this keeps
+  // passing as the curated data changes: it checks the search agrees with the states.
+  const withState = (...states) => items.filter((i) => states.includes(i.state)).map((i) => i.id).sort();
+  assert.deepEqual([...ids("is:open")].sort(), withState("open", "closing", "rolling"));
+  assert.deepEqual([...ids("is:applied")].sort(), withState("applied"));
+  assert.deepEqual([...ids("is:lead")].sort(), withState("lead"));
+  assert.deepEqual([...ids("is:closed")].sort(), withState("closed"));
+  const soon = items.filter((i) => i.daysLeft !== null && i.daysLeft >= 0 && i.daysLeft <= 60).map((i) => i.id).sort();
+  assert.deepEqual([...ids("due:60d")].sort(), soon);
+  assert.ok(ids("is:open").includes("uc-irvine-s2s"), "a known live post is found");
+  assert.ok(ids("is:applied").includes("jsps-fellowship"), "an application Rona submitted is found");
 });
 
 test("words and operators combine", () => {

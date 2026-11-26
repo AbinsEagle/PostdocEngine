@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated": "2026-11-10",
+  "updated": "2026-11-26",
   "jobs": [
     {
       "id": "ccrs-singapore",
@@ -285,7 +285,7 @@
       "tags": [],
       "fit": "A broad atmospheric-dynamics fit; my dynamics and ML apply, though the group's monsoon relevance is thinner.",
       "perk": "Already in progress, with Scandinavian stability and work-life balance - a dependable fallback.",
-      "note": "Application submitted. The call closed on 31 Jul."
+      "note": "Application submitted. The call closed on 31 Jul. The advert page now returns 'not found' (checked 26 Nov), which is normal once a post closes."
     },
     {
       "id": "gfz-genai4earth",
@@ -395,7 +395,7 @@
       ],
       "fit": "AI plus hydro-climate touches my ML, but nature-based-solutions is well off my core science.",
       "perk": "A ~23-month contract, below threshold - parked as a watch.",
-      "note": "Closed 20 Aug. Below threshold (a contract of about 23 months); not pursued."
+      "note": "Closed 20 Aug. Below threshold (a contract of about 23 months); not pursued. The advert page is now gone (checked 26 Nov)."
     },
     {
       "id": "birmingham-heppi-ml",
@@ -416,7 +416,7 @@
       ],
       "fit": "About 9/10: heavy-precipitation forecast post-processing over India with ML is squarely my onset/QPE + ML + India expertise.",
       "perk": "A WCSSP-India tie (direct India collaboration) and a near-perfect topical match - worth a speculative email even though the ad expired.",
-      "note": "The advert has expired (it referenced a Nov/Dec 2025 start), but the HEPPI-ML contacts are known. A speculative email is drafted and waiting for approval (Draft 2 in applications_log.md).",
+      "note": "The advert has expired and its jobs.ac.uk page is now gone (404, checked 26 Nov), but the HEPPI-ML contacts are known. A speculative email is drafted and waiting for approval (Draft 2 in applications_log.md).",
       "contacts": [
         {
           "name": "Dr. Martin Widmann",
@@ -701,6 +701,56 @@
       "fit": "Probabilistic ensemble weather forecasting with deep learning, uncertainty quantification and data assimilation overlaps my GRU-LSTM prediction and calibration work, though the role isn't monsoon/tropics-specific.",
       "perk": "A well-funded AI-focused university (MBZUAI) with strong compute and a 2-year fully-funded post — solid methods growth, but no India tie and the deadline needs resolving fast given the conflicting dates.",
       "note": "Sources disagree on the deadline (5 Nov, 6 Nov, 6 Dec and 31 Dec were all listed), so none is recorded here. The first two have passed. Confirm on MBZUAI's careers site, under Postdoc & Research Support Vacancies."
+    },
+    {
+      "id": "um6p-crsa-weather-prediction",
+      "title": "Mohammed VI Polytechnic University (CRSA) — Postdoctoral Fellowship, Advanced Weather Prediction Models",
+      "org": "Mohammed VI Polytechnic University (UM6P), Benguerir",
+      "country": "Morocco",
+      "type": "opening",
+      "applied": null,
+      "deadline": "2026-12-06",
+      "url": "https://www.timeshighereducation.com/unijobs/listing/417394/crsa-postdoctoral-research-fellowship-developing-advanced-weather-prediction-models/",
+      "score": null,
+      "subscores": null,
+      "added": "2026-11-26",
+      "tags": [
+        "weather prediction",
+        "machine learning",
+        "data assimilation",
+        "seasonal forecasts"
+      ],
+      "fit": "Machine-learning weather and seasonal prediction with data assimilation is the same toolkit as my GRU-LSTM onset forecasting. The target is crop monitoring over Morocco rather than monsoon dynamics, so the science is adjacent, not a direct match.",
+      "perk": "An applied seasonal-forecasting role at a well-resourced research university: good for methods and for agricultural impact, weak on tropical dynamics and on India ties.",
+      "note": "Closes 6 Dec 2026 as listed on the Times Higher Education board. I could not find UM6P's own page, so confirm the date there before relying on it. Applications ask for a cover letter, CV, research statement and three referees. Found by the feed reader and not yet scored.",
+      "contacts": [
+        {
+          "name": "Elhoussaine Bouras (contact named in the listing)",
+          "email": "Elhoussaine.bouras@um6p.ma"
+        }
+      ]
+    },
+    {
+      "id": "usp-iag-radar-nowcasting",
+      "title": "USP IAG — Weather radar nowcasting with AI (FAPESP water-security centre)",
+      "org": "University of São Paulo (IAG/USP) · Science Center for the Development of Water Security in Critical Zones",
+      "country": "Brazil",
+      "type": "lead",
+      "applied": null,
+      "deadline": null,
+      "url": "https://www.egu.eu/jobs/7468/postdoctoral-position-in-weather-radar-nowcasting-with-ai/",
+      "score": null,
+      "subscores": null,
+      "added": "2026-11-26",
+      "tags": [
+        "radar nowcasting",
+        "TITAN-LSTM",
+        "deep learning",
+        "flash floods"
+      ],
+      "fit": "Radar plus neural-network nowcasting is where my VHF-radar work and my GRU-LSTM models meet, and the group's own TITAN-LSTM nowcasting work is a close methods match. The focus is flash floods around São Paulo rather than monsoon dynamics.",
+      "perk": "A funded FAPESP-backed centre with a defined radar-AI project, open to all nationalities. No India tie, and I could not confirm the posting is still open.",
+      "note": "Found through a web search of the EGU jobs board. The page gives no deadline I could confirm and the post no longer appears in the live EGU feed, so it may have closed; treat it as a contact target, with the TITAN-LSTM nowcasting paper as the opening. The link checker will test the page on its next run."
     }
   ]
 }

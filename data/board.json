@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastScan": "2026-11-06",
-    "nextScan": "2026-11-13"
+    "lastScan": "2026-11-26",
+    "nextScan": "2026-12-03"
   },
   "milestones": [
     {
@@ -47,9 +47,18 @@
     {
       "date": "2026-10-31",
       "text": "Humboldt draft/submit window"
+    },
+    {
+      "date": "2026-12-06",
+      "text": "UM6P CRSA weather-prediction fellowship closes (listed date; not yet scored)"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "UC Irvine S2S/ML postdoc — final application date (late applications only if still open)"
     }
   ],
   "log": [
+    "26 Nov 2026 · Data update — read the bot's runs (link check and feeds, 26 Nov): 17 of 27 links fine, 6 problems, 4 could not be verified. New 404s: Gothenburg (applied; normal once a post closes), Exeter (closed) and Birmingham (lead; contacts kept). Added one opening, UM6P CRSA weather-prediction fellowship (closes 6 Dec, unscored), and one lead, USP/IAG radar nowcasting with AI. Searched for new monsoon, MJO, S2S and radar posts and found no other live match. Seen but not added: a CNRS/IPSL postdoc on low-frequency and intraseasonal variability (deadline 9 Dec) because only an aggregator copy could be found and the official page is needed first; Albany ASRC (boundary-layer fit is weak); Minnesota ML river forecasting; Vienna senior scientist. UC Irvine (final date 31 Dec) is still the main open monsoon-adjacent post.",
     "10 Nov 2026 · System redesign (Claude Code) — the board moved from one hand-edited HTML file to a small system: curated data in data/jobs.json (schema-checked on every push), a real search engine (MiniSearch: ranked, typo-tolerant, with operators such as is:open, in:japan, due:30d), and two scheduled GitHub Actions that run on GitHub's own network — one verifies every tracked link, one pulls candidate postings from job-board feeds into a Discover tab for review. Entries are now classed by what they are (a specific opening, or a lead to pursue) and their state is derived from the data, so a passed deadline moves an entry out of Open automatically. As part of that reclassification, CCRS Singapore and KAUST are listed as leads (neither has a specific call open), and the real postings that had been sitting among the leads — UC Irvine, MBZUAI, Argonne, NTU, Columbia LDEO — are now under Open. No opening was added or rescored.",
     "6 Nov 2026 · Live Openings link sweep (Claude Code) — Rona reported CCRS Singapore's link resolved to a logo image, not a page. Checked all 6 Live Openings links: **CCRS** fixed → their actual Careers & Internships page (ccrs.weather.gov.sg), with a real contact email for speculative CVs. **Columbia Lamont-Doherty** — the old requisition link couldn't be verified as live, swapped to LDEO's own postdoc page; found that LDEO's general Earth/Environmental/Climate Sciences fellowship closes TODAY (broader scope, worth knowing even if not an exact fit) and added the project PI's direct contact (Prof. Robert Pincus). **KAUST** — replaced a vague 'verify research fit' status with real program detail: the KGFP Call 2027 Stage 1 window already closed 1 Oct, Stage 2 is invitation-only, and the 'rolling' tag actually refers to a separate, non-fellowship postdoc track; link swapped to the fellowship's own portal. **JSPS** — tightened the link to the Standard program's specific page rather than a shorter, less precise path (already submitted, so low urgency, but cheap to fix). **Gothenburg** and **TU Delft EuRadCA** checked — already point to stable general portals or were already flagged appropriately; no change needed.",
     "6 Nov 2026 · Structure change (Claude Code) — Rona asked for fresh/new items at the top and expired ones moved out of Live Openings into Resources & Leads. Added an `added` date to every entry and made it the primary sort (newest first, score as tiebreaker) in both tabs; Refresh-button results now stamp today's date so they always surface first. Reclassified 8 items whose deadline closed without ever being pursued — MSCA-PF, ETH Zurich, ICTP C3S, ICTP CLOSER, KIT/HITS, GFZ, Penn State, Exeter — from shortlist/watch to lead tier, so they now live in Resources & Leads instead of cluttering the live board; their status text (already honest about being closed/not-pursued) was left as-is. Live Openings is now a clean 6: CCRS Singapore, TU Delft EuRadCA, JSPS, KAUST, Gothenburg, Columbia Lamont — all either rolling/open or already submitted. Resources & Leads holds 21, freshest (MBZUAI, 5 Nov) first.",
