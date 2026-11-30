@@ -1,25 +1,26 @@
 {
-  "generated": "2026-11-26T10:55:43.841Z",
+  "generated": "2026-11-30T11:36:51.906Z",
   "sources": [
     {
       "id": "agu-career-center",
       "name": "AGU Career Center",
       "ok": true,
-      "fetched": 12,
+      "fetched": 6,
+      "error": "HTTP 500",
       "kept": 0
     },
     {
       "id": "nature-careers",
       "name": "Nature Careers",
       "ok": true,
-      "fetched": 42,
+      "fetched": 43,
       "kept": 0
     },
     {
       "id": "science-careers",
       "name": "Science Careers",
       "ok": true,
-      "fetched": 15,
+      "fetched": 14,
       "kept": 0
     },
     {
@@ -27,7 +28,7 @@
       "name": "Times Higher Education",
       "ok": true,
       "fetched": 24,
-      "kept": 2
+      "kept": 1
     },
     {
       "id": "chronicle-jobs",
@@ -90,20 +91,6 @@
         "atmosphere"
       ],
       "relevance": 8,
-      "firstSeen": "2026-11-12"
-    },
-    {
-      "id": "d-c7128f9fe94c",
-      "title": "MOHAMMED VI POLYTECHNIC UNIVERSITY: CRSA - Postdoctoral Research Fellowship, Developing Advanced Weather Prediction Models",
-      "url": "https://www.timeshighereducation.com/unijobs/listing/417394/crsa-postdoctoral-research-fellowship-developing-advanced-weather-prediction-models/?TrackID=8&utm_source=rss&utm_medium=feed&utm_campaign=general",
-      "source": "times-higher-education",
-      "sourceName": "Times Higher Education",
-      "published": "2026-11-06T01:41:00.000Z",
-      "summary": "MOHAMMED VI POLYTECHNIC UNIVERSITY: We are seeking a highly motivated and skilled Postdoctoral Research Fellow to join our multidisciplinary research team ... Benguerir, Morocco (MA)",
-      "matched": [
-        "weather prediction"
-      ],
-      "relevance": 6,
       "firstSeen": "2026-11-12"
     }
   ]
