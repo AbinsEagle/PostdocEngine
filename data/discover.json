@@ -1,18 +1,18 @@
 {
-  "generated": "2026-12-07T11:34:38.494Z",
+  "generated": "2026-12-10T16:52:59.851Z",
   "sources": [
     {
       "id": "agu-career-center",
       "name": "AGU Career Center",
       "ok": true,
-      "fetched": 24,
+      "fetched": 14,
       "kept": 0
     },
     {
       "id": "nature-careers",
       "name": "Nature Careers",
       "ok": true,
-      "fetched": 43,
+      "fetched": 42,
       "kept": 0
     },
     {
@@ -26,14 +26,15 @@
       "id": "times-higher-education",
       "name": "Times Higher Education",
       "ok": true,
-      "fetched": 20,
+      "fetched": 22,
       "kept": 2
     },
     {
       "id": "chronicle-jobs",
       "name": "Chronicle of Higher Education",
-      "ok": true,
-      "fetched": 40,
+      "ok": false,
+      "fetched": 0,
+      "error": "the response is not a feed",
       "kept": 2
     },
     {
