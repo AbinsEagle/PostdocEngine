@@ -10,14 +10,14 @@
 //   score:>=7   score:none   fit score
 //   due:30d     due:none     deadline within N days / no deadline
 //   has:contact has:deadline has:score
-//   type:opening | type:lead
+//   type:opening | type:lead | type:career      is:career = roles outside the postdoc track
 
 const FILTER_KEYS = new Set(["is", "in", "loc", "country", "tag", "org", "score", "due", "deadline", "has", "type"]);
 const KEY_ALIAS = { loc: "in", country: "in", deadline: "due" };
 
-const IS_VALUES = new Set(["open", "closing", "rolling", "applied", "lead", "closed", "saved", "new", "urgent", "broken"]);
+const IS_VALUES = new Set(["open", "closing", "rolling", "applied", "lead", "career", "closed", "saved", "new", "urgent", "broken"]);
 const HAS_VALUES = new Set(["contact", "deadline", "score"]);
-const TYPE_VALUES = new Set(["opening", "lead"]);
+const TYPE_VALUES = new Set(["opening", "lead", "career"]);
 
 const COUNTRY_ALIAS = {
   us: "usa", america: "usa", "united states": "usa", states: "usa",
@@ -164,6 +164,7 @@ const IS_TESTS = {
   rolling: (it) => it.state === "rolling",
   applied: (it) => it.state === "applied",
   lead: (it) => it.state === "lead",
+  career: (it) => it.state === "career",
   closed: (it) => it.state === "closed",
   new: (it) => !!it.isNew,
   broken: (it) => !!it.linkWarning, // the link check found a problem on something still actionable
@@ -173,7 +174,7 @@ const IS_TESTS = {
 /** Lower-cased text of everything searchable on an entry, for phrase and exclusion checks. */
 export function haystack(item) {
   return [
-    item.title, item.org, item.country, (item.tags || []).join(" "), item.fit, item.perk, item.note,
+    item.title, item.org, item.country, (item.tags || []).join(" "), item.fit, item.perk, item.note, item.salary,
     item.summary, item.sourceName, // feed candidates
   ].filter(Boolean).join(" \n ").toLowerCase();
 }

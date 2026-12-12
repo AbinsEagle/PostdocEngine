@@ -12,14 +12,16 @@ const TABS = [
   { id: "all", label: "All" },
   { id: "open", label: "Open" },
   { id: "applied", label: "Applied" },
+  { id: "careers", label: "Beyond postdoc" },
   { id: "leads", label: "Leads & resources" },
   { id: "discover", label: "Discover" },
   { id: "reference", label: "Reference" },
 ];
-const SORTS = [["relevance", "Relevance"], ["newest", "Newest"], ["deadline", "Deadline"], ["score", "Fit score"]];
+const SORTS = [["relevance", "Relevance"], ["newest", "Newest"], ["deadline", "Deadline"], ["score", "Fit score"], ["listed", "Curated order"]];
 const SUBSCORE_LABELS = ["Stability", "Fit", "India", "Prestige", "Permanence"];
 const QUICK = [
   { label: "Open now", q: "is:open" },
+  { label: "Beyond postdoc", q: "is:career" },
   { label: "Due in 60 days", q: "due:60d" },
   { label: "monsoon", q: "monsoon" },
   { label: "radar", q: "radar" },
@@ -154,18 +156,23 @@ function compute() {
   const dres = state.discoverEngine.search(parsed, ctx);
   const ms = performance.now() - t0;
 
-  const wanted = state.sort || (parsed.hasText ? "relevance" : "newest");
+  // Beyond postdoc is kept in a hand-set order (best pay evidence first), which "newest" would scramble.
+  const wanted = state.sort || (parsed.hasText ? "relevance" : activeTab() === "careers" ? "listed" : "newest");
   const sort = wanted === "relevance" && !parsed.hasText ? "newest" : wanted;
   let hits = res.hits;
   if (sort !== "relevance") {
-    const order = new Map(sortItems(hits.map((h) => h.item), sort).map((it, i) => [it.id, i]));
+    const fileOrder = new Map(state.items.map((it, i) => [it.id, i]));
+    const ordered = sort === "listed"
+      ? hits.map((h) => h.item).sort((a, b) => fileOrder.get(a.id) - fileOrder.get(b.id))
+      : sortItems(hits.map((h) => h.item), sort);
+    const order = new Map(ordered.map((it, i) => [it.id, i]));
     hits = [...hits].sort((a, b) => order.get(a.item.id) - order.get(b.item.id));
   }
 
   // While browsing, closed entries wait in a collapsed group. While searching,
   // they appear in place (ranked lower and labelled) so nothing is unfindable.
   const splitClosed = parsed.isEmpty;
-  const buckets = { all: [], open: [], applied: [], leads: [], closed: [] };
+  const buckets = { all: [], open: [], applied: [], careers: [], leads: [], closed: [] };
   for (const h of hits) {
     if (splitClosed && h.item.state === "closed") {
       buckets.closed.push(h);
@@ -210,6 +217,16 @@ function contactsHtml(item) {
   return rows.length ? `<ul class="contacts">${rows.join("")}</ul>` : "";
 }
 
+const PAY_BASIS = { posted: "posted", estimate: "estimate", unknown: "not published" };
+
+/** Pay for a career entry: always shown with where the figure came from. */
+function payChip(item) {
+  if (item.type !== "career" || !item.salary) return "";
+  const basis = PAY_BASIS[item.salaryBasis] || "estimate";
+  const tail = item.salaryBasis === "unknown" ? "" : ` <i>${esc(basis)}</i>`;
+  return `<span class="pay pay-${esc(item.salaryBasis || "estimate")}" title="Pay figures are ${esc(basis)}; check the live posting"><span class="sr">Pay: </span>${esc(item.salary)}${tail}</span>`;
+}
+
 function resultHtml(hit, parsed) {
   const item = hit.item;
   const words = highlightWords(parsed, hit.matched);
@@ -250,6 +267,7 @@ function resultHtml(hit, parsed) {
     <span class="when">${esc(timeline(item, state.today))}</span>
     <span class="sep" aria-hidden="true">·</span><span>${mark(item.country)}</span>
     ${scoreChip(item)}
+    ${payChip(item)}
     ${item.isNew ? '<span class="new">New</span>' : ""}
     ${warn}
   </p>
@@ -259,6 +277,7 @@ function resultHtml(hit, parsed) {
     <div class="more-body">
       <p><b>My match.</b> ${mark(item.fit)}</p>
       <p><b>In it for me.</b> ${mark(item.perk)}</p>
+      ${item.type === "career" ? `<p><b>Pay.</b> ${mark(item.salary)} <span class="muted">(${esc(PAY_BASIS[item.salaryBasis] || "estimate")})</span></p>` : ""}
       <p><b>Where it stands.</b> ${mark(item.note)}</p>
       ${contactsHtml(item)}
       ${subs}
@@ -312,6 +331,7 @@ function emptyHtml(view, tab) {
     const lines = {
       open: "No open postings right now. New candidates appear under Discover; leads worth a speculative email are under Leads &amp; resources.",
       applied: "No applications recorded yet.",
+      careers: "No roles outside the postdoc track are recorded.",
       leads: "No leads recorded.",
       all: "The board is empty.",
     };
@@ -473,6 +493,7 @@ function renderRail() {
   <div class="pipe">
     <button type="button" data-tab="open" data-clear="1"><b>${t.open}</b><span>Open</span></button>
     <button type="button" data-tab="applied" data-clear="1"><b>${t.applied}</b><span>Applied</span></button>
+    <button type="button" data-tab="careers" data-clear="1"><b>${t.careers}</b><span>Beyond</span></button>
     <button type="button" data-tab="leads" data-clear="1"><b>${t.leads}</b><span>Leads</span></button>
     <button type="button" data-tab="leads" data-clear="1" data-closed="1"><b>${t.closed}</b><span>Closed</span></button>
   </div>

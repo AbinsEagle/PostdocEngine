@@ -121,8 +121,9 @@ test("tally and upcoming summarise the board", () => {
     job({ id: "c", applied: "submitted" }),
     job({ id: "d", type: "lead" }),
     job({ id: "e", deadline: "2026-09-01" }),
+    job({ id: "f", type: "career", salary: "$100k", salaryBasis: "posted" }),
   ].map((j) => enrich(j, TODAY, null));
-  assert.deepEqual(tally(items), { open: 2, applied: 1, leads: 1, closed: 1, total: 5 });
+  assert.deepEqual(tally(items), { open: 2, applied: 1, leads: 1, careers: 1, closed: 1, total: 6 });
 
   const next = upcoming(items, [{ date: "2026-11-20", text: "M1" }, { date: "2026-10-01", text: "past" }], TODAY);
   assert.deepEqual(next.map((r) => [r.kind, r.daysLeft]), [["milestone", 10], ["deadline", 51]]);
@@ -140,4 +141,18 @@ test("sortItems: newest first by default, with score and deadline orders", () =>
   assert.deepEqual(ids("score"), ["old-high", "old-low", "new-none", "mid-due"]);
   assert.equal(ids("deadline")[0], "mid-due");
   assert.equal(items[0].id, "old-high", "input order is left untouched");
+});
+
+test("career entries live in their own tab and never count as Open", () => {
+  const career = (over = {}) => job({ type: "career", salary: "$100k a year", salaryBasis: "posted", ...over });
+  assert.equal(stateOf(career(), TODAY), "career");
+  assert.equal(tabOf("career"), "careers");
+  // A career entry has no deadline by default, which would make an opening "rolling"; it must not.
+  assert.equal(enrich(career(), TODAY, null).tab, "careers");
+  assert.equal(enrich(career({ deadline: "2026-12-01" }), TODAY, null).tab, "careers");
+  assert.equal(timeline(enrich(career(), TODAY, null), TODAY), "Standing role · no deadline");
+  // The usual rules still win: an applied or past-deadline career role moves out of the tab.
+  assert.equal(stateOf(career({ applied: "submitted" }), TODAY), "applied");
+  assert.equal(stateOf(career({ deadline: "2026-11-01" }), TODAY), "closed");
+  assert.equal(stateOf(career({ closed: true }), TODAY), "closed");
 });

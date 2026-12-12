@@ -34,12 +34,14 @@ export function shortDate(date, today) {
  * closing  — an opening whose deadline is within CLOSING_WINDOW_DAYS
  * open     — an opening with a later deadline
  * rolling  — an opening with no fixed deadline
+ * career   — a role outside the postdoc track (industry, operational, institute staff); never mixed into Open
  */
 export function stateOf(job, today) {
   if (job.applied) return "applied";
   if (job.closed) return "closed";
   if (job.deadline && daysUntil(job.deadline, today) < 0) return "closed";
   if (job.type === "lead") return "lead";
+  if (job.type === "career") return "career";
   if (!job.deadline) return "rolling";
   return daysUntil(job.deadline, today) <= CLOSING_WINDOW_DAYS ? "closing" : "open";
 }
@@ -50,6 +52,7 @@ export const OPEN_STATES = new Set(["open", "closing", "rolling"]);
 export function tabOf(state) {
   if (OPEN_STATES.has(state)) return "open";
   if (state === "applied") return "applied";
+  if (state === "career") return "careers";
   return "leads";
 }
 
@@ -107,6 +110,7 @@ export function timeline(item, today) {
   }
   if (state === "closed") return deadline ? `Closed ${shortDate(deadline, today)}` : "Presumed closed";
   if (state === "lead") return "Lead · no open call";
+  if (state === "career") return deadline ? `Closes ${shortDate(deadline, today)}` : "Standing role · no deadline";
   if (state === "rolling") return "No fixed deadline";
   const left = daysLeft === 0 ? "closes today" : daysLeft === 1 ? "1 day left" : `${daysLeft} days left`;
   return `Closes ${shortDate(deadline, today)} · ${left}`;
@@ -118,15 +122,17 @@ export const STATE_LABEL = {
   rolling: "Open",
   applied: "Applied",
   lead: "Lead",
+  career: "Career",
   closed: "Closed",
 };
 
 export function tally(items) {
-  const t = { open: 0, applied: 0, leads: 0, closed: 0, total: items.length };
+  const t = { open: 0, applied: 0, leads: 0, careers: 0, closed: 0, total: items.length };
   for (const it of items) {
     if (it.state === "closed") t.closed += 1;
     else if (it.tab === "open") t.open += 1;
     else if (it.tab === "applied") t.applied += 1;
+    else if (it.tab === "careers") t.careers += 1;
     else t.leads += 1;
   }
   return t;

@@ -8,9 +8,11 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
 
+const SALARY_BASIS = new Set(["posted", "estimate", "unknown"]);
+
 const JOB_KEYS = new Set([
   "id", "title", "org", "country", "type", "applied", "closed", "deadline", "url",
-  "score", "subscores", "added", "tags", "fit", "perk", "note", "contacts",
+  "score", "subscores", "added", "tags", "fit", "perk", "note", "contacts", "salary", "salaryBasis",
 ]);
 
 function isRealDate(s) {
@@ -54,7 +56,13 @@ export function validateJobs(data) {
     for (const k of ["title", "org", "country", "fit", "perk", "note"]) {
       if (!text(j[k])) err(`${k} must be non-empty text`);
     }
-    if (j.type !== "opening" && j.type !== "lead") err('type must be "opening" or "lead"');
+    if (!["opening", "lead", "career"].includes(j.type)) err('type must be "opening", "lead" or "career"');
+    if (j.type === "career") {
+      if (!text(j.salary)) err("a career entry needs salary text, with the currency and whether it is gross or net");
+      if (!SALARY_BASIS.has(j.salaryBasis)) err('salaryBasis must be "posted", "estimate" or "unknown"');
+    } else if ("salary" in j || "salaryBasis" in j) {
+      err("salary and salaryBasis belong to career entries only");
+    }
     if (j.applied !== null && j.applied !== "submitted") err('applied must be null or "submitted"');
     if ("closed" in j && j.closed !== true) err("closed, when present, must be true");
     if (j.deadline !== null && !isRealDate(j.deadline)) err("deadline must be null or a real YYYY-MM-DD date");

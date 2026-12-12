@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated": "2026-11-26",
+  "updated": "2026-12-12",
   "jobs": [
     {
       "id": "ccrs-singapore",
@@ -395,7 +395,7 @@
       ],
       "fit": "AI plus hydro-climate touches my ML, but nature-based-solutions is well off my core science.",
       "perk": "A ~23-month contract, below threshold - parked as a watch.",
-      "note": "Closed 20 Aug. Below threshold (a contract of about 23 months); not pursued. The advert page is now gone (checked 26 Nov)."
+      "note": "Closed 20 Aug. Below threshold (a contract of about 23 months); not pursued. The jobs.ac.uk page no longer shows the post (checked 10 Dec)."
     },
     {
       "id": "birmingham-heppi-ml",
@@ -416,7 +416,7 @@
       ],
       "fit": "About 9/10: heavy-precipitation forecast post-processing over India with ML is squarely my onset/QPE + ML + India expertise.",
       "perk": "A WCSSP-India tie (direct India collaboration) and a near-perfect topical match - worth a speculative email even though the ad expired.",
-      "note": "The advert has expired and its jobs.ac.uk page is now gone (404, checked 26 Nov), but the HEPPI-ML contacts are known. A speculative email is drafted and waiting for approval (Draft 2 in applications_log.md).",
+      "note": "The advert has expired and its jobs.ac.uk page no longer shows the post (checked 10 Dec), but the HEPPI-ML contacts are known. A speculative email is drafted and waiting for approval (Draft 2 in applications_log.md).",
       "contacts": [
         {
           "name": "Dr. Martin Widmann",
@@ -722,7 +722,7 @@
       ],
       "fit": "Machine-learning weather and seasonal prediction with data assimilation is the same toolkit as my GRU-LSTM onset forecasting. The target is crop monitoring over Morocco rather than monsoon dynamics, so the science is adjacent, not a direct match.",
       "perk": "An applied seasonal-forecasting role at a well-resourced research university: good for methods and for agricultural impact, weak on tropical dynamics and on India ties.",
-      "note": "Closes 6 Dec 2026 as listed on the Times Higher Education board. I could not find UM6P's own page, so confirm the date there before relying on it. Applications ask for a cover letter, CV, research statement and three referees. Found by the feed reader and not yet scored.",
+      "note": "Closed 6 Dec 2026; the page now says the job has expired (checked 10 Dec). Found by the feed reader and never scored.",
       "contacts": [
         {
           "name": "Elhoussaine Bouras (contact named in the listing)",
@@ -751,6 +751,240 @@
       "fit": "Radar plus neural-network nowcasting is where my VHF-radar work and my GRU-LSTM models meet, and the group's own TITAN-LSTM nowcasting work is a close methods match. The focus is flash floods around São Paulo rather than monsoon dynamics.",
       "perk": "A funded FAPESP-backed centre with a defined radar-AI project, open to all nationalities. No India tie, and I could not confirm the posting is still open.",
       "note": "Found through a web search of the EGU jobs board. The page gives no deadline I could confirm and the post no longer appears in the live EGU feed, so it may have closed; treat it as a contact target, with the TITAN-LSTM nowcasting paper as the opening. The link checker will test the page on its next run."
+    },
+    {
+      "applied": null,
+      "deadline": "2027-01-15",
+      "score": null,
+      "subscores": null,
+      "added": "2026-12-12",
+      "id": "unibe-nowcasting-thunderstorms",
+      "title": "University of Bern — Postdoc, data-driven nowcasting of severe thunderstorms",
+      "org": "University of Bern (Institute of Geography, Climate Impact group) · MeteoSwiss",
+      "country": "Switzerland",
+      "type": "opening",
+      "url": "https://jobs.unibe.ch/job-vacancies/postdoc-position-data-driven-nowcasting-of-severe-thunderstorms/34e8b286-2fb7-4eb7-a822-3b330785f4ac",
+      "tags": [
+        "AI nowcasting",
+        "radar",
+        "severe convection",
+        "Switzerland"
+      ],
+      "fit": "AI-based nowcasting is the same toolkit as my GRU-LSTM forecasting, and radar data sits at the centre of nowcasting, so my radar signal-processing work counts. The weather is Alpine convection, not monsoon.",
+      "perk": "Switzerland is the highest-saving academic tier on my table, and MeteoSwiss as a partner gives operational-forecasting contacts. The post runs only to December 2028.",
+      "note": "Official posting on the University of Bern jobs portal, found through a search (I could not open the page myself). 80–100%, fixed term from 1 March 2027 to December 2028, in Olivia Martius's group with MeteoSwiss as partner. Applications close 15 Jan 2027. Not yet scored."
+    },
+    {
+      "applied": null,
+      "deadline": null,
+      "score": null,
+      "subscores": null,
+      "added": "2026-12-12",
+      "id": "deepmind-ai-weather",
+      "title": "Google DeepMind — AI for weather (research engineer or scientist)",
+      "org": "Google DeepMind",
+      "country": "USA / UK",
+      "type": "career",
+      "salary": "$182,000–215,000 base a year, plus bonus and equity (US)",
+      "salaryBasis": "posted",
+      "url": "https://deepmind.google/about/careers/",
+      "tags": [
+        "AI weather",
+        "JAX",
+        "research engineer",
+        "frontier lab"
+      ],
+      "fit": "DeepMind's weather models are the reference point for the field I work in. My edge is the tropical side: knowing where such models struggle on monsoon onset and intraseasonal timing, and how to verify them.",
+      "perk": "The highest pay on this list and the most visible AI-weather team. Hiring is very competitive, and the posted engineering role asks for deep-learning engineering (JAX, TensorFlow or PyTorch) more than meteorology.",
+      "note": "The post the pay comes from (Research Engineer, AI for Weather and Energy, San Francisco) is no longer accepting applications, and I found no current weather post. Treat it as a watch-and-prepare target; a first-author ML-weather paper would carry the most weight."
+    },
+    {
+      "applied": null,
+      "deadline": null,
+      "score": null,
+      "subscores": null,
+      "added": "2026-12-12",
+      "id": "nvidia-earth2",
+      "title": "NVIDIA — Earth-2 weather and climate AI",
+      "org": "NVIDIA",
+      "country": "USA",
+      "type": "career",
+      "salary": "$152,000–241,500 base a year (Level 3), plus equity",
+      "salaryBasis": "posted",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+      "tags": [
+        "Earth-2",
+        "scientific ML",
+        "AI weather",
+        "GPU compute"
+      ],
+      "fit": "Earth-2 builds machine-learning weather and climate emulators, which is my forecasting work at a larger scale. I could add the observation and tropical-dynamics side.",
+      "perk": "Very high base pay with equity on top, and large GPU compute for weather ML. The roles lean towards engineering and software rather than open-ended research.",
+      "note": "The pay is from NVIDIA's posted Level 3 range for Senior Scientific Machine Learning Engineer, Earth-2; a PhD research-scientist post by NVIDIA listed $160,000–258,750. Search its careers site for 'Earth-2'. I did not confirm a call that is open today."
+    },
+    {
+      "applied": null,
+      "deadline": null,
+      "score": null,
+      "subscores": null,
+      "added": "2026-12-12",
+      "id": "ecmwf-ml-scientist",
+      "title": "ECMWF — Scientist, machine learning for weather (Bonn or Reading)",
+      "org": "European Centre for Medium-Range Weather Forecasts (ECMWF)",
+      "country": "Germany / UK",
+      "type": "career",
+      "salary": "£76,384 (Reading) or €91,754 (Bonn) a year, net basic, Grade A2",
+      "salaryBasis": "posted",
+      "url": "https://jobs.ecmwf.int/",
+      "tags": [
+        "ECMWF",
+        "ML weather",
+        "ensemble",
+        "operational forecasting",
+        "3-year contract"
+      ],
+      "fit": "ECMWF's machine-learning forecasting is where my GRU-LSTM prediction and verification skills transfer most directly, and tropical intraseasonal skill (the MJO is a core S2S benchmark) matters to a global forecast centre.",
+      "perk": "The pay is the draw: the posted figure is net of tax, well above a postdoc stipend, on a 3-year contract at the leading medium-range forecast centre. It is operational work, so there is less free research time than in a postdoc.",
+      "note": "No matching call is open today: the latest ML Scientist call (VN26-075, Bonn or Reading) closed on 22 Nov 2026. ECMWF re-posts similar ML and ensemble roles through the year, so watch its jobs site. The pay is the figure printed on that call."
+    },
+    {
+      "applied": null,
+      "deadline": null,
+      "score": null,
+      "subscores": null,
+      "added": "2026-12-12",
+      "id": "tomorrowio-ml-scientist",
+      "title": "Tomorrow.io — Machine Learning Scientist (weather prediction)",
+      "org": "Tomorrow.io",
+      "country": "USA (Golden, Colorado)",
+      "type": "career",
+      "salary": "About $92,000–134,000 a year (my estimate from US atmospheric-scientist pay; the listing gives none)",
+      "salaryBasis": "estimate",
+      "url": "https://job-boards.greenhouse.io/tomorrow/jobs/7930206003",
+      "tags": [
+        "ML data assimilation",
+        "satellite radar",
+        "weather startup"
+      ],
+      "fit": "The listed work is machine learning for weather prediction, including ML data assimilation with the company's own satellite observations: a clean extension of my forecasting pipeline. Tomorrow.io also flies precipitation-radar satellites, which touches my radar work.",
+      "perk": "A niche startup built on radar and satellite weather data. It is quicker to move into than an academic post and pays above a postdoc, with less security than a funded fellowship.",
+      "note": "Seen on Tomorrow.io's own Greenhouse board. The listing asks for 2+ years of ML for weather or a related geoscience problem, and I could not confirm it is still open. The pay is a market estimate, not the company's figure."
+    },
+    {
+      "applied": null,
+      "deadline": null,
+      "score": null,
+      "subscores": null,
+      "added": "2026-12-12",
+      "id": "salient-s2s",
+      "title": "Salient Predictions — subseasonal-to-seasonal forecasting scientist",
+      "org": "Salient Predictions",
+      "country": "USA",
+      "type": "career",
+      "salary": "About $100,000–120,000 a year (estimate for data scientists, from Salary.com)",
+      "salaryBasis": "estimate",
+      "url": "https://www.salientpredictions.com/",
+      "tags": [
+        "S2S",
+        "machine learning",
+        "commercial forecasting"
+      ],
+      "fit": "Machine-learning subseasonal-to-seasonal forecasting is the narrowest overlap with my work: BSISO and MJO timing is what drives S2S skill in the tropics.",
+      "perk": "A niche employer whose whole product is S2S, so my specialism is the product rather than a side skill. The pay is an estimate above postdoc level, with startup risk.",
+      "note": "I found no current Salient posting, only salary estimates, so this is a contact target. The link is the company site; look for its careers page, and consider a direct note with the onset-forecast results."
+    },
+    {
+      "applied": null,
+      "deadline": null,
+      "score": null,
+      "subscores": null,
+      "added": "2026-12-12",
+      "id": "climavision-radar-scientist",
+      "title": "Climavision — Radar Scientist",
+      "org": "Climavision",
+      "country": "USA (remote or Raleigh, NC)",
+      "type": "career",
+      "salary": "$80,000–115,000 a year",
+      "salaryBasis": "posted",
+      "url": "https://www.linkedin.com/jobs/view/radar-scientist-at-climavision-3482047232",
+      "tags": [
+        "weather radar",
+        "radar network",
+        "signal processing"
+      ],
+      "fit": "Climavision is building a private weather-radar network, so my hands-on 205 MHz wind-profiler signal processing and radar-product work is the direct match, with ML forecasting as a bonus.",
+      "perk": "The closest industry match to my instrument background. The pay range is the lowest on this list, only modestly above a postdoc.",
+      "note": "The pay is the range printed on the posting (it cites the Colorado Equal Pay Act). That posting is older and I could not confirm it is still open; the link is LinkedIn's copy because I could not find Climavision's own page."
+    },
+    {
+      "applied": null,
+      "deadline": null,
+      "score": null,
+      "subscores": null,
+      "added": "2026-12-12",
+      "id": "vaisala-xweather",
+      "title": "Vaisala / Xweather — radar and AI-forecasting scientists",
+      "org": "Vaisala (Xweather)",
+      "country": "USA (Boulder) / Finland",
+      "type": "career",
+      "salary": "Not published",
+      "salaryBasis": "unknown",
+      "url": "https://www.vaisala.com/en/careers",
+      "tags": [
+        "weather radar",
+        "AI forecasting",
+        "Boulder"
+      ],
+      "fit": "Vaisala makes weather radar and other sensors and runs Xweather's forecasting science, so both my radar background and my ML forecasting count.",
+      "perk": "A sensor-and-forecast company with a large Boulder office: a way into the US weather industry that is not a postdoc. The pay is unpublished.",
+      "note": "A July 2026 report says Vaisala acquired AI-driven weather-forecasting technology. I found no specific open post, so this is a company to watch. The careers link has not been verified yet."
+    },
+    {
+      "applied": null,
+      "deadline": null,
+      "score": null,
+      "subscores": null,
+      "added": "2026-12-12",
+      "id": "skymet-india",
+      "title": "Skymet Weather Services — data science and meteorology roles (India)",
+      "org": "Skymet Weather Services",
+      "country": "India",
+      "type": "career",
+      "salary": "Not published",
+      "salaryBasis": "unknown",
+      "url": "https://www.skymetweather.com/careers",
+      "tags": [
+        "India return",
+        "monsoon forecasting",
+        "private weather service"
+      ],
+      "fit": "India's main private weather service forecasts the monsoon commercially, so my onset system and wind-profiler work are directly on topic.",
+      "perk": "The India-return option in industry: monsoon work with no move abroad. I expect rupee pay to sit below the overseas roles here, but I have no figure.",
+      "note": "The careers page says Skymet hires in data science and meteorology. I found no specific open post, and listing sites disagree about vacancies, so this is a contact target."
+    },
+    {
+      "applied": null,
+      "deadline": null,
+      "score": null,
+      "subscores": null,
+      "added": "2026-12-12",
+      "id": "allianz-re-nat-cat",
+      "title": "Allianz Re — natural-catastrophe risk modelling",
+      "org": "Allianz SE Reinsurance",
+      "country": "Germany",
+      "type": "career",
+      "salary": "Not published for PhD-level roles",
+      "salaryBasis": "unknown",
+      "url": "https://careers.allianz.com/global/en/allianz-se-reinsurance",
+      "tags": [
+        "reinsurance",
+        "natural catastrophe",
+        "flood risk",
+        "model evaluation"
+      ],
+      "fit": "Catastrophe-model teams hire climate and meteorology PhDs to judge flood and storm models, and my monsoon-extremes and rainfall analysis fit South Asian flood risk.",
+      "perk": "A different career, quantitative risk, with stable corporate pay and little research freedom. I have no PhD-level pay figure; Indian analyst-level estimates on Glassdoor are far lower, around ₹5–13 lakh a year.",
+      "note": "Allianz says its reinsurance natural-catastrophe team employs scientists with climate or meteorology backgrounds. I found no specific post. India-based cat-modelling roles exist at firms such as Moody's, Marsh and Aon, but the pay estimates I found there are analyst-level."
     }
   ]
 }

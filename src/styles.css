@@ -240,11 +240,15 @@ mark { background: none; color: var(--ink); font-weight: 650; }
 .s-closing { background: var(--red-bg); color: var(--red); }
 .s-applied { background: var(--blue-bg); color: var(--blue); }
 .s-lead { background: var(--violet-bg); color: var(--violet); }
+.s-career { background: var(--blue-bg); color: var(--accent-ink); }
 .s-closed { background: var(--grey-bg); color: var(--muted); }
 .s-feed { background: var(--amber-bg); color: var(--amber); white-space: normal; }
 .score { font-weight: 600; white-space: nowrap; color: var(--body); }
 .score span[aria-hidden] { color: #e8a400; }
 .score.hi { color: var(--green); }
+.pay { font-weight: 600; color: var(--body); white-space: normal; }
+.pay i { font-style: normal; font-weight: 500; color: var(--muted); font-size: 12px; }
+.pay-unknown, .pay-estimate { font-weight: 500; }
 .new { padding: 0 7px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: var(--accent); color: var(--bg); }
 .warn { color: var(--red); font-weight: 600; }
 
@@ -336,7 +340,7 @@ mark { background: none; color: var(--ink); font-weight: 650; }
 
 .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
 .card h2 { font-size: 15px; font-weight: 650; margin-bottom: 10px; }
-.next li { display: grid; grid-template-columns: 58px 1fr auto; gap: 10px; align-items: start; padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: 13px; }
+.next li { display: grid; grid-template-columns: 78px 1fr auto; gap: 10px; align-items: start; padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: 13px; }
 .next li:first-child { border-top: 0; }
 .next .d { color: var(--muted); white-space: nowrap; }
 .next .t { min-width: 0; overflow-wrap: anywhere; color: var(--body); }
@@ -347,7 +351,7 @@ mark { background: none; color: var(--ink); font-weight: 650; }
 .next .is-past .t { color: var(--muted); }
 .next.wide li { grid-template-columns: 96px 1fr auto; }
 
-.pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .pipe button { display: grid; gap: 1px; padding: 10px 4px; border-radius: 10px; background: var(--surface); text-align: center; }
 .pipe button:hover { background: var(--surface-2); }
 .pipe b { font-size: 20px; line-height: 1.2; font-variant-numeric: tabular-nums; }

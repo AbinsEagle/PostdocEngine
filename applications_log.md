@@ -438,3 +438,19 @@ First real link check (27 links): 18 fine, 6 problems, 3 unverifiable.
 - Sites that refuse automated checks (cannot be verified, not necessarily dead):
   Penn State, Columbia Lamont, Stanford.
 - Reclassified: CCRS Singapore and KAUST are leads (no specific call open).
+
+---
+
+## 12 Dec 2026 — Data update and a "Beyond postdoc" section (no application activity)
+
+- **New tab, Beyond postdoc:** nine higher-paid, niche roles outside the postdoc
+  track, in a set order (strongest published pay first). Each shows its pay with
+  where the figure came from: posted on a job call (DeepMind, NVIDIA Earth-2,
+  ECMWF, Climavision), my estimate (Tomorrow.io, Salient), or not published
+  (Vaisala/Xweather, Skymet, Allianz Re). Not scored; mostly standing targets,
+  not open calls.
+- **Postdocs:** added University of Bern AI-nowcasting (closes 15 Jan 2027,
+  unscored). UM6P CRSA closed on 6 Dec.
+- **Seen, not added:** JAMSTEC AI-weather project researcher (reported to close
+  13 Dec; only aggregator pages found), Helsinki atmospheric-sciences postdoc
+  (6 Jan 2027, weak tropical fit), CNRS/IPSL (no official link yet).

@@ -133,3 +133,12 @@ test("discover: candidates from feeds must be well-formed before they are publis
   assert.ok(mentions(validateDiscover(disc(item({ matched: "monsoon" }))), "matched must be"));
   assert.ok(mentions(validateDiscover({ generated: null, sources: [], items: {} }), "items must be an array"));
 });
+
+test("career entries need pay and where the figure came from; other entries must not carry pay", () => {
+  const career = (over = {}) => job({ type: "career", deadline: null, salary: "£76,384 a year, net", salaryBasis: "posted", ...over });
+  assert.deepEqual(errorsFor(career()), []);
+  assert.deepEqual(errorsFor(career({ salaryBasis: "unknown", salary: "Not published" })), []);
+  assert.ok(mentions(errorsFor(career({ salary: " " })), "needs salary text"));
+  assert.ok(mentions(errorsFor(career({ salaryBasis: "rumour" })), "salaryBasis must be"));
+  assert.ok(mentions(errorsFor({ salary: "$1", salaryBasis: "posted" }), "belong to career entries only"));
+});

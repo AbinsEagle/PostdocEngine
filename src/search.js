@@ -17,10 +17,10 @@ export function processTerm(term) {
 
 // How much a match in each field counts. Title and tags say what an entry *is*;
 // the long prose fields only mention things.
-const JOB_FIELDS = { title: 4, tags: 3, org: 2.5, country: 2, fit: 1, perk: 0.8, note: 0.6 };
+const JOB_FIELDS = { title: 4, tags: 3, org: 2.5, country: 2, fit: 1, perk: 0.8, note: 0.6, salary: 0.5 };
 
 // Ranking nudges on top of text relevance: things you can still act on come first.
-const STATE_BOOST = { closing: 1.35, open: 1.25, rolling: 1.2, applied: 1, lead: 1, closed: 0.6 };
+const STATE_BOOST = { closing: 1.35, open: 1.25, rolling: 1.2, applied: 1, lead: 1, career: 1, closed: 0.6 };
 
 function buildTree(q, combineWith) {
   // One sub-query per word: the word itself OR any synonym (a multi-word synonym

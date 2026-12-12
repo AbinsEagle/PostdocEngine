@@ -169,3 +169,15 @@ test("passesFilters: has:, exact phrases and exclusions", () => {
   assert.equal(pass(item(), "-rainfall"), false);
   assert.equal(pass(item(), "-volcano"), true);
 });
+
+test("is:career and type:career pick out roles outside the postdoc track, and is:open leaves them out", () => {
+  const career = item({ id: "c", type: "career", salary: "$100k a year", salaryBasis: "posted" });
+  const opening = item({ id: "o", deadline: "2026-12-31" });
+  const ctx = { saved: new Set() };
+  assert.equal(passesFilters(career, parseQuery("is:career"), ctx), true);
+  assert.equal(passesFilters(opening, parseQuery("is:career"), ctx), false);
+  assert.equal(passesFilters(career, parseQuery("type:career"), ctx), true);
+  assert.equal(passesFilters(career, parseQuery("is:open"), ctx), false);
+  assert.equal(passesFilters(career, parseQuery("-is:career"), ctx), false);
+  assert.deepEqual(parseQuery("is:career").ignored, []);
+});
